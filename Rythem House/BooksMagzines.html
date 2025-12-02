@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rythm House</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <!-- bootstrap css link -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- headings font link -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome latest version -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- animations link -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: black;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .banner-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 50px;
+            color: #fff;
+            text-shadow: 2px 2px 8px rgb(126, 122, 122);
+            letter-spacing: 2px;
+            text-align: center;
+            background-color: black;
+            padding-top: 60px;
+        }
+
+        h1 {
+            padding: 50px;
+            color: #d41717;
+            text-shadow: 2px 2px 8px rgb(105, 104, 104);
+            font-size: 50px;
+            text-align: center;
+            letter-spacing: 4px;
+            font-family: 'Bebas Neue', sans-serif;
+        }
+
+        /* book cards */
+        .books {
+            background: url("https://cdn.wallpapersafari.com/38/2/cXyvkH.jpg") no-repeat center center/cover;
+            backdrop-filter: blur(6px);
+            padding: 40px;
+        }
+
+        .row-book {
+            justify-content: center;
+            gap: 35px;
+        }
+
+
+        .book-item {
+            position: relative;
+            overflow: hidden;
+            width: 300px;
+            height: 400px;
+            border-radius: 10px;
+            border: 3px solid #fff;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: #111;
+        }
+
+        .book-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(255, 30, 30, 0.3);
+        }
+
+        .book-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .book-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(71, 70, 70, 0.945);
+            backdrop-filter: blur(5px);
+            color: #fff;
+            text-align: center;
+            align-content: center;
+            padding: 15px;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: all 0.6s ease-in-out;
+            border-radius: 8px;
+        }
+
+        .book-item:hover .book-overlay {
+            bottom: 0;
+            opacity: 1;
+        }
+
+
+        /* Overlay Text */
+        .book-overlay h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+            font-size: 28px;
+            color: goldenrod;
+            text-shadow: 1px 1px 4px black;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .book-overlay p {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .book-overlay .price {
+            color: rgb(204, 236, 204);
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .book-overlay button {
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .book-overlay button:hover {
+            background-color: #ff1e1e;
+            box-shadow: 0 0 4px #ff1e1e, 0 0 25px #ff1e1e;
+            transform: scale(1.);
+        }
+
+        /* intro para */
+        .intro-para {
+            position: relative;
+            text-align: center;
+            color: white;
+        }
+
+        .intro-para img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            filter: brightness(50%);
+        }
+
+        .intro-para .text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+        }
+
+        .intro-para p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+            margin-bottom: 10px;
+        }
+
+        /* category wise section */
+
+        .kid,
+        .Teenager,
+        .adult {
+            color: white;
+            text-shadow: 2px 2px 8px black;
+            text-align: center;
+            font-size: 25px;
+
+        }
+
+        .kids,
+        .Teenagers,
+        .adults {
+            color: #d41717;
+            text-shadow: 2px 2px 8px black;
+            font-size: 52px;
+            text-align: center;
+            letter-spacing: 4px;
+            font-family: 'Bebas Neue', sans-serif;
+            margin-bottom: 0px;
+            padding-bottom: 0px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(177, 170, 170, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: white;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 6px 22px rgba(212, 23, 23, 0.4);
+        }
+
+        .card img {
+            width: 100%;
+            height: 399px;
+            object-fit: cover;
+            border-bottom: 3px solid #d41717;
+        }
+
+        .card img:hover {
+            transition: transform (1.05)px;
+        }
+
+        .card-body {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 24px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .card-text {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background-color: #d41717;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 18px;
+            font-family: 'Rajdhani', sans-serif;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #ff3b3b;
+            box-shadow: 0 0 10px #ff3b3b;
+        }
+
+        .text-warning i {
+            color: #ffd700;
+            margin-right: 2px;
+        }
+
+        .sections{
+            background: url("https://t3.ftcdn.net/jpg/01/36/25/58/360_F_136255856_XGPHT6zyNJay48Dprr0bTVYb4XlUuSaI.jpg") no-repeat center center/cover ;
+        }
+
+        @media(max-width: 768px) {
+            #media {
+                display: none;
+            }
+        }
+    </style>
+
+
+</head>
+
+<body>
+ <script src="nav.js"></script>
+    <!------banner ------->
+    <div class="container-fluid p-0">
+        <div class="row my-0 p-0 g-0  ">
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <img src="images/Books & Magzines.png" alt="Books Banner" class=" banner-img" width="100%">
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <img src="images/Books & Magzines.png" id="media" alt="Books Banner" class=" banner-img" width="100%">
+            </div>
+        </div>
+    </div>
+
+    <!-------- books & magzines ------->
+    <h1 class="hero my-0">Available Books & Magazines</h1>
+    <div class="books container-fluid" data-aos="fade-up">
+        <div class="row row-book my-5">
+            <div class="col-lg-4 col-md-6 col-sm-12 book-item   p-0">
+                <img src="https://files.magzter.com/resize/magazine/Filmfare%20Hindi/31/view/2.jpg" alt="">
+                <div class="book-overlay">
+                    <h3>Filmfare</h3>
+                    <p>The Hindi version of the famous Filmfare magazine,includes interviews with playback singers,
+                        music directors, and features on film soundtracks.</p>
+                    <p class="price">Rs.1500</p>
+                    <p>Publisher: Worldwide media</p>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12 book-item  p-0">
+                <img src="images/stardust.png" alt="">
+                <div class="book-overlay">
+                    <h3>Stardust</h3>
+                    <p>Celebrity magazine focusing on Bollywood’s biggest stars, film music, and exclusive interviews.
+                    </p>
+                    <p class="price">Rs.2450</p>
+                    <p>Publisher:Magna Publishing Co. Ltd.</p>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12 book-item  p-0">
+                <img src="https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9789388630160.jpg"
+                    alt="">
+                <div class="book-overlay">
+                    <h3>Mahanayak</h3>
+                    <p>The story of Raj Kapoor, India’s legendary filmmaker and showman.</p>
+                    <p class="price">Rs.2200</p>
+                    <p>Publisher: Prabhat Prakashan</p>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="row row-book my-5">
+
+            <div class="col-lg-4 col-md-6 col-sm-12 book-item  p-0">
+                <img src="images/cinema sansar.png" alt="">
+                <div class="book-overlay">
+                    <h3>Cinema Sansar</h3>
+                    <p>Cinema Sansar is a Hindi film magazine that showcases Bollywood news, music, and stories of
+                        iconic stars.</p>
+                    <p class="price">Rs.1200</p>
+                    <p>Publisher: Rajkamal Media</p>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12 book-item  p-0">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSkDu204hvdUus8Ka3kPwlsiBa4YLNSYwLag&s"
+                    alt="">
+                <div class="book-overlay">
+                    <h3>Kishore Raag</h3>
+                    <p>A biography celebrating Kishore Kumar’s life as singer, actor, and composer.</p>
+                    <p class="price">Rs.3000</p>
+                    <p>Publisher: Rajkamal Prakashan</p>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12 book-item  p-0">
+                <img src="images/sargam.png" alt="">
+                <div class="book-overlay">
+                    <h3>Sargam</h3>
+                    <p>Focused on music, singers, classical performances, and Bollywood songs. Known for artist
+                        interviews</p>
+                    <p class="price">price: 1900</p>
+                    <p>Publisher: Delhi Press</p>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-------intro para ------->
+    <div class="container-fluid intro-para m-0">
+        <img src="https://img.freepik.com/premium-photo/abstract-real-dust-floating-black-background_1004006-318.jpg?semt=ais_hybrid&w=740&q=80"
+            class="m-0" alt="" height="400px" width="100%">
+        <div class="text" >
+            <p>Music isn’t just heard — it’s read, felt, and remembered.</p>
+            <p>At Rhythm House, we bring you a curated collection of <b>books and magazines</b> that dive deep into the
+                world of melodies, lyrics, and legacies.</p>
+            <p>From inspiring artist biographies to colorful rhymes for kids, every page here has its own rhythm.</p>
+        </div>
+    </div>
+
+
+
+   <!------ Kids section -------->
+
+   
+<div class="sections">
+
+    <h1 class="kids" style="font-size: 60px;">Kids' Rhyme Corner</h1>
+    <h3 class="kid">Poems, Rhymes & Musical Learning</h3>
+    <div class="container">
+
+
+        <!------- row1 ----->
+
+        <div class="row" data-aos="fade-up">
+
+            <!-- card 1 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtmVyQgM5P1cmoORuBukJdKXI9ExmptKgN4g&s"
+                        alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Rythmic Rhymes</h5>
+                        <p class="card-text">Fun musical rhymes inspired by Indian folk tunes</p>
+                        <p>Price: Rs.299</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 2 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="https://d1n4jo9i5084wt.cloudfront.net/cover/1397884/1543617450resize_cover_489556.png"
+                        alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Moral Melody</h5>
+                        <p class="card-text">Engaging tales teaching values through songs.</p>
+                        <p>Price: Rs.180</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 3 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/surtaal.png" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Surtaal Kids</h5>
+                        <p class="card-text">Simple guide to Hindustani notes for young learners.</p>
+                        <p>Price: Rs.220</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 4 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="https://www.exoticindiaart.com/images/products/original/books-2019-008/mzb888.webp"
+                        alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Sangeet Kahaniyan</h5>
+                        <p class="card-text">Indian musical legends simplified for children.</p>
+                        <p>Price: Rs.299</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!----- row 2 ------->
+
+        <div class="row" data-aos="fade-up">
+
+            <!-- card 1 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/tabla beats.png" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Tabla Beats</h5>
+                        <p class="card-text">Learn rhythm and tempo through playful activities.</p>
+                        <p>Price: Rs.210</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 2 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/tiny dancers.jpg" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Tiny Dancers</h5>
+                        <Storybook class="card-text">Storybook introducing Indian dance beats.</p>
+                            <p>Price: Rs.486</p>
+                            <div class="text-warning mb-2" >
+                                <i class="fa fa-star" aria-hidden="true"></i>
+                                <i class="fa fa-star" aria-hidden="true"></i>
+                                <i class="fa fa-star" aria-hidden="true"></i>
+                            </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 3 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/tiny ears.png" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Tiny Ears</h5>
+                        <p class="card-text">Illustrated stories introducing classical instruments.</p>
+                        <p>Price: Rs.410</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 4 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/myfirst music.jpeg" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">My First Music</h5>
+                        <p class="card-text">Beginner’s guide to Indian sounds and instruments.</p>
+                        <p>Price: Rs.199</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+    <!------ Teenagers section -------->
+
+
+<div class="sections">
+
+    <h1 class="Teenagers">Teenagers Lively Collections</h1>
+    <h3 class="Teenager">Pop, latest bands of musics in words</h3>
+    <div class="container">
+
+
+    
+
+
+        <!------- row1 ----->
+
+        <div class="row" data-aos="fade-up">
+
+            <!-- card 1 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/pop pulse.jpg" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Pop Pulse</h5>
+                        <p class="card-text">Latest Indian pop hits and rising teen artists.</p>
+                        <p>Price: Rs.300</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 2 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/beat teens.jpg" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Beat Teens</h5>
+                        <p class="card-text">Youth music trends, band interviews, and playlists.</p>
+                        <p>Price: Rs.600</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                           <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 3 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/indie vibes.png" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Indie Vibes</h5>
+                        <p class="card-text">Discover India’s independent music scene.</p>
+                        <p>Price: Rs.820</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 4 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/teen raga.jpg" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Teen Raga</h5>
+                        <p class="card-text">Fusion of classical ragas with pop culture.</p>
+                        <p>Price: Rs.901</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!------ row 2 ------->
+
+        <div class="row" data-aos="fade-up">
+
+            <!-- card 1 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/bollywood tunes.jpg" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title"> Bollywood Tunes </h5>
+                        <p class="card-text">Updates on music charts and lively film songs</p>
+                        <p>Price: Rs.469</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 2 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/mic drop.jpg" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Mic Drop</h5>
+                        <p class="card-text">Hip-hop, rap, and street music culture of India.</p>
+                        <p>Price: Rs.649</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 3 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/sound nation.png" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Sound Nation</h5>
+                        <p class="card-text">Explore the latest albums, lyrics, and tech in sound.</p>
+                        <p>Price: Rs.599</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 4 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/youth beats.png" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Youth Beats</h5>
+                        <p class="card-text">Top playlists, concert info, and artist spotlights.</p>
+                        <p>Price: Rs.860</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+<div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+        </div>
+
+    </div>
+
+    </div>
+
+<!---- adult section ------->
+
+<div class="sections">
+
+    <h1 class="adults">Adult's Vintage Collection</h1>
+    <h3 class="adult">Enjoy 70s & 90s music in today's dancing words</h3>
+    <div class="container">
+
+
+    
+
+
+        <!------- row1 ----->
+
+        <div class="row" data-aos="fade-up">
+
+            <!-- card 1 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/sawar sadhna.jpg" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Sawar Sadhna</h5>
+                        <p class="card-text">Deep dive into Indian classical maestros.</p>
+                        <p>Price: Rs.609</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+                        <div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 2 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/raga today.jpg" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Raga Today</h5>
+                        <p class="card-text">perspectives on Hindustani music.</p>
+                        <p>Price: Rs.599</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                         <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+                       <div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 3 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/bhagti sangeet.jpg" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Bhagti Digest</h5>
+                        <p class="card-text">Spiritual and devotional music collections</p>
+                        <p>Price: Rs.820</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+                        <div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 4 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/golden melodies.jpg" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Golden Melodies</h5>
+                        <p class="card-text">Relive 60s–70s Indian film music glory.</p>
+                        <p>Price: Rs.901</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+                       <div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!------ row 2 ------->
+
+        <div class="row" data-aos="fade-up">
+
+            <!-- card 1 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/folk roots.jpg" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Folk Roots</h5>
+                        <p class="card-text">Explore regional folk songs and instruments.</p>
+                        <p>Price: Rs.469</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+                        <div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 2 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/guitar legends.jpeg" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Guitar Legends</h5>
+                        <p class="card-text">For lovers of classic and fusion guitar music.</p>
+                        <p>Price: Rs.649</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+                       <div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 3 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/melody heritage.jpeg" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Melody Heritage</h5>
+                        <p class="card-text">A collector’s guide to rare Indian musical records.</p>
+                        <p>Price: Rs.599</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+                        <div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 4 -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="card my-5">
+                    <img src="images/ttl gyitar.jpg" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Guitar</h5>
+                        <p class="card-text">Indian and Western guitar styles explored.</p>
+                        <p>Price: Rs.860</p>
+                        <div class="text-warning">
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+                       <div class="d-flex justify-content-center gap-2">
+    <a href="#" class="btn btn-primary my-2">Add to cart</a>
+<button class="btn btn-success my-2 buy-now-btn" 
+        style="border: none; border-radius: 20px; padding: 8px 18px;">
+  Buy Now
+</button>
+</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modern Checkout Modal with Patterns -->
+<div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4" style="background-color: #121212; color: #fff;">
+      <form id="checkoutForm" class="needs-validation" novalidate>
+        <div class="modal-header bg-dark text-white rounded-top-4">
+          <h5 class="modal-title" id="checkoutModalLabel"><i class="fa fa-shopping-cart me-2"></i>Checkout</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-5">
+          <!-- Order Summary -->
+          <div id="orderSummary" class="mb-4 border p-3 rounded shadow-sm bg-light"></div>
+
+          <!-- User Info -->
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="name" class="form-label">Full Name</label>
+              <input type="text" class="form-control form-control-lg" id="name" placeholder="Enter your name" 
+                     required pattern="^[a-zA-Z\s]{3,50}$">
+              <div class="invalid-feedback">Please enter a valid name (only letters, 3-50 chars).</div>
+            </div>
+            <div class="col-md-6">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control form-control-lg" id="email" placeholder="Enter your Email" 
+                     required pattern="^[A-Za-z]+@[A-Za-z]+\.[A-Za-z]+$">
+<div class="invalid-feedback">Email cannot contain numbers, only letters.</div>
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="col-12">
+              <label for="address" class="form-label">Shipping Address</label>
+              <textarea class="form-control form-control-lg" id="address" rows="2" placeholder="Enter your address" 
+                        required pattern="^[a-zA-Z0-9\s,.-]{10,100}$"></textarea>
+              <div class="invalid-feedback">Please enter a valid address (10-100 characters).</div>
+            </div>
+            <div class="col-12">
+              <label for="payment" class="form-label">Payment Method</label>
+              <select class="form-select form-select-lg" id="payment" required>
+                <option value="">Choose...</option>
+                <option value="card">Credit / Debit Card</option>
+                <option value="cod">Cash on Delivery</option>
+              </select>
+              <div class="invalid-feedback">Please select a payment method.</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between" style="border-top: 1px solid #333;">
+          <button type="button" class="btn btn-secondary btn-lg" data-bs-dismiss="modal"><i class="fa fa-times me-2"></i>Cancel</button>
+          <button type="submit" class="btn btn-success btn-lg"><i class="fa fa-check me-2"></i>Place Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const checkoutModal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+  const form = document.getElementById('checkoutForm');
+  const orderSummary = document.getElementById('orderSummary');
+
+  // Buy Now button click
+  document.querySelectorAll('.buy-now-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+
+      const card = this.closest('.card, .book-item');
+      const name = card.querySelector('h3, .card-title').innerText;
+      const priceText = card.querySelector('.price, .card-text + p')?.innerText || card.querySelector('p')?.innerText;
+      const price = parseInt(priceText.replace(/[^0-9]/g, ''));
+      const img = card.querySelector('img').getAttribute('src');
+
+      orderSummary.innerHTML = `
+        <div class="d-flex align-items-center gap-3">
+          <img src="${img}" width="80" class="rounded shadow-sm" alt="${name}">
+          <div>
+            <p class="mb-1 fw-bold">${name}</p>
+            <p class="mb-0 text-success fw-bold">Price: Rs.${price}</p>
+          </div>
+        </div>
+      `;
+
+      checkoutModal.show();
+    });
+  });
+
+  // Form submission with validation
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (!form.checkValidity()) {
+      form.classList.add('was-validated');
+      return;
+    }
+
+    // Here you can add real payment/order logic
+    alert("🎉 Order placed successfully!");
+    form.reset();
+    form.classList.remove('was-validated');
+    checkoutModal.hide();
+  });
+});
+</script>
+
+<script>
+// Function to update cart badge
+function updateCartBadge() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartQty = document.getElementById('cartQty');
+    if(cartQty) {
+        cartQty.textContent = cart.length;
+    }
+}
+
+// Modified addToCart function
+function addToCart(button) {
+    const card = button.closest('.card, .book-item');
+    
+    // Product info
+    const name = card.querySelector('h3, .card-title').innerText;
+    const priceText = card.querySelector('.price, .card-text + p')?.innerText || card.querySelector('p')?.innerText;
+    const price = parseInt(priceText.replace(/[^0-9]/g, ''));
+    const img = card.querySelector('img').getAttribute('src');
+
+    // Get current cart from localStorage or initialize
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    // Add product to cart
+    cart.push({name, price, img});
+
+    // Save back to localStorage
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    // Update cart badge
+    updateCartBadge();
+
+    alert(name + " added to cart!");
+}
+
+// Attach event listener to all Add to Cart buttons
+document.querySelectorAll('.btn-primary').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        addToCart(this);
+    });
+});
+
+// Update cart badge on page load
+document.addEventListener('DOMContentLoaded', updateCartBadge);
+// Initialize bootstrap modal
+const checkoutModal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+
+// Show checkout modal with selected product info
+document.querySelectorAll('.buy-now-btn').forEach(btn => {
+    btn.addEventListener('click', function(e){
+        e.preventDefault();
+
+        const card = this.closest('.card, .book-item');
+        const name = card.querySelector('h3, .card-title').innerText;
+        const priceText = card.querySelector('.price, .card-text + p')?.innerText || card.querySelector('p')?.innerText;
+        const price = parseInt(priceText.replace(/[^0-9]/g, ''));
+        const img = card.querySelector('img').getAttribute('src');
+
+        // Display in order summary inside modal
+        const orderSummary = document.getElementById('orderSummary');
+        orderSummary.innerHTML = `
+            <div class="d-flex align-items-center gap-3">
+                <img src="${img}" width="80" alt="${name}">
+                <div>
+                    <p class="mb-1"><strong>${name}</strong></p>
+                    <p class="mb-0">Price: Rs.${price}</p>
+                </div>
+            </div>
+        `;
+
+        checkoutModal.show();
+    });
+});
+
+// Form validation and submission
+const form = document.getElementById('checkoutForm');
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        return;
+    }
+
+    alert("Order placed successfully!");
+    form.reset();
+    form.classList.remove('was-validated');
+    checkoutModal.hide();
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+<script>
+  AOS.init();
+</script>
+
+</body>
+</html>
