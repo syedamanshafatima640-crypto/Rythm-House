@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rythm House</title>
+<link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@200;400;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      color: white;
+      background: url("https://cdn.wallpapersafari.com/38/2/cXyvkH.jpg") no-repeat center center / cover;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      color: #d41717;
+    }
+
+    p {
+      color: #d41717;
+    }
+
+    .contact-card {
+      transition: all 0.4s ease;
+      background-color: white;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgba(255, 0, 0, 0.4);
+      border-color: #ff4c4c;
+    }
+
+    input:hover,
+    textarea:hover,
+    input:focus,
+    textarea:focus {
+      border-color: #ff4c4c !important;
+      box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    button {
+      transition: all 0.3s ease-in-out;
+    }
+
+    button:hover {
+      background-color: white !important;
+      color: #d41717 !important;
+      border-color: #d41717 !important;
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(255, 0, 0, 0.4);
+    }
+
+    iframe {
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    iframe:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    }
+
+    small {
+      font-size: 14px;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+  <script src="nav.js"></script>
+  <div class="container-fluid py-5">
+    <div class="container py-5">
+      <div class="p-5 rounded opacity-0">
+        <div class="mx-auto text-center" style="max-width: 700px;">
+          <h4 class="text-light mb-4 border-bottom border-danger border-2 d-inline-block p-2">Contact Us</h4>
+          <h1 class="display-3 text-light"><b>Contact For Any Query</b></h1>
+          <p class="mb-5 text-light"><b>The contact form stores data locally for demo purposes.</b></p>
+        </div>
+
+        <div class="row g-5 mb-5">
+          <div class="col-lg-4">
+            <div class="contact-card d-flex w-100 border border-danger p-4 rounded">
+              <i class="fas fa-map-marker-alt fa-2x text-danger me-4"></i>
+              <div>
+                <h4>Address</h4>
+                <p class="mb-2">104 North Tower, New York</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="contact-card d-flex w-100 border border-danger p-4 rounded">
+              <i class="fas fa-envelope fa-2x text-danger me-4"></i>
+              <div>
+                <h4>Mail Us</h4>
+                <p class="mb-2">info@example.com</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="contact-card d-flex w-100 border border-danger p-4 rounded">
+              <i class="fa fa-phone-alt fa-2x text-danger me-4"></i>
+              <div>
+                <h4>Telephone</h4>
+                <p class="mb-2">0318-312914</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <form id="contactForm">
+
+              <input type="text" id="name" class="w-100 form-control py-3 border-danger mb-1" placeholder="Your Name"
+                required pattern="^[A-Za-z ]{3,}$"> 
+              <small id="nameError"></small><br><br>
+
+              <input type="email" id="email" class="w-100 form-control py-3 border-danger mb-1"
+                placeholder="Enter Your Email" required>
+              <small id="emailError"></small><br><br>
+
+              <textarea id="message" class="w-100 form-control border-danger mb-1" rows="8" cols="10"
+                placeholder="Your Message" required></textarea>
+              <small id="messageError"></small><br><br>
+
+              <button class="w-100 btn btn-danger py-3 text-white bg-danger" type="submit">Submit</button>
+              <small id="successMsg"></small>
+
+            </form>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="border border-danger h-100 rounded overflow-hidden">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387191.0360649959!2d-74.3093289654168!3d40.69753996411732!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sbd!4v1691911295047!5m2!1sen!2sbd"
+                class="w-100 h-100" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Libraries -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- VALIDATION + LOCAL STORAGE -->
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  // Inputs
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const messageInput = document.getElementById("message");
+
+  const name = nameInput.value.trim();
+  const email = emailInput.value.trim();
+  const message = messageInput.value.trim();
+
+  // Error message fields
+  const nameError = document.getElementById("nameError");
+  const emailError = document.getElementById("emailError");
+  const messageError = document.getElementById("messageError");
+  const successMsg = document.getElementById("successMsg");
+
+  // Clear old errors & remove red border
+  nameError.textContent = "";
+  emailError.textContent = "";
+  messageError.textContent = "";
+  successMsg.textContent = "";
+
+  nameInput.style.borderColor = "#dc3545"; // reset to bootstrap danger color
+  emailInput.style.borderColor = "#dc3545";
+  messageInput.style.borderColor = "#dc3545";
+
+  // Validation rules
+  const nameRegex = /^[A-Za-z\s]{3,}$/;
+  const emailRegex = /^[A-Za-z]+@[A-Za-z]+\.[A-Za-z]+$/;
+
+  let valid = true;
+
+  if (!nameRegex.test(name)) {
+    nameError.textContent = "Name must contain at least 3 alphabets.";
+    nameInput.style.borderColor = "red";
+    valid = false;
+  }
+
+  if (!emailRegex.test(email)) {
+    emailError.textContent = "Email cannot contain numbers.";
+    emailInput.style.borderColor = "red";
+    valid = false;
+  }
+
+  if (message.length < 10) {
+    messageError.textContent = "Message must contain at least 10 characters.";
+    messageInput.style.borderColor = "red";
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  // SAVE DATA
+  const contactData = {
+    name: name,
+    email: email,
+    message: message,
+    date: new Date().toLocaleString()
+  };
+
+  let saved = JSON.parse(localStorage.getItem("contacts")) || [];
+  saved.push(contactData);
+  localStorage.setItem("contacts", JSON.stringify(saved));
+
+  document.getElementById("contactForm").reset();
+
+  // Success message
+  successMsg.textContent = "✔ Your message has been saved locally!";
+  successMsg.style.color = "lightgreen";
+
+  // Reset borders after success
+  nameInput.style.borderColor = "#dc3545";
+  emailInput.style.borderColor = "#dc3545";
+  messageInput.style.borderColor = "#dc3545";
+});
+
+  </script>
+
+</body>
+
+</html>

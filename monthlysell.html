@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rythm House</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <meta name="description" content="Elegant monthly album sales visualization for Rhythm House – a classical music label." />
+    <link rel="stylesheet" href="style.css">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* === Expert Reset & Base === */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            /* Netflix-inspired Colors */
+            --bg-primary: #141414;
+            --bg-secondary: #222222;
+            --bg-card: #2f2f2f;
+            --accent-red: #e50914;
+            --accent-light: #ffffff;
+            --accent-gold: #ffb700;
+            --text-primary: #ffffff;
+            --text-muted: #a0a0a0;
+            --border: #404040;
+            --shadow-sm: 0 3px 6px rgba(0,0,0,.5);
+            --shadow-lg: 0 10px 20px rgba(0,0,0,.8);
+            --transition: all .4s cubic-bezier(.4,0,.2,1);
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1,h2,h3{font-family:'Playfair Display',serif;font-weight:700;}
+        h1{font-size:3rem;letter-spacing:.5px;}
+        h2{font-size:2.2rem;margin-bottom:.8rem;}
+        h3{font-size:1.6rem;margin-bottom:1rem;}
+
+        /* Header */
+        header{
+            background:rgba(20,20,20,.95);
+            backdrop-filter:blur(12px);
+            padding:1.5rem 0;
+            text-align:center;
+            border-bottom:1px solid var(--border);
+            position:sticky;top:0;z-index:100;
+        }
+        header h1{color:var(--accent-red);margin-bottom:.5rem;text-shadow:0 2px 10px rgba(229,9,20,.5);}
+        nav a{
+            color:var(--text-muted);
+            text-decoration:none;
+            font-weight:500;
+            padding:.5rem 1rem;
+            border-radius:8px;
+            transition:var(--transition);
+            position:relative;
+        }
+        nav a::after{
+            content:'';
+            position:absolute;bottom:0;left:50%;width:0;height:3px;
+            background:var(--accent-red);
+            transition:var(--transition);
+            transform:translateX(-50%);
+        }
+        nav a:hover,nav a.active{
+            color:var(--accent-light);
+            background:rgba(229,9,20,.1);
+        }
+        nav a:hover::after,nav a.active::after{width:70%;}
+
+        /* Main container */
+        .stats-container{
+            max-width:1200px;margin:4rem auto;padding:3rem;
+            background:var(--bg-card);
+            border-radius:10px;
+            box-shadow:var(--shadow-lg);
+            position:relative;overflow:hidden;
+        }
+        .stats-container::before{
+            content:'';position:absolute;top:0;left:0;right:0;height:5px;
+            background:linear-gradient(90deg,transparent,var(--accent-red),transparent);
+            opacity:.8;
+        }
+        .subtitle{color:var(--text-muted);font-style:italic;margin-bottom:3rem;font-size:1.1rem;}
+
+        /* Total sales */
+        .total-sales-container{
+            margin:0 auto 3.5rem;padding:2rem 3rem;
+            background:linear-gradient(135deg,#440000,#990000);
+            border-radius:10px;box-shadow:var(--shadow-sm);
+            border:1px solid rgba(255,255,255,.1);
+        }
+        .total-sales-container h3{color:var(--accent-light);font-size:1.5rem;margin-bottom:1rem;letter-spacing:1px;}
+        #total-sales-value{font-size:3.8rem;font-weight:900;color:var(--accent-gold);
+            text-shadow:0 0 15px rgba(255,183,0,.7);}
+
+        /* Time filter */
+        .time-filter button{
+            background:var(--bg-secondary);color:var(--text-muted);
+            border:1px solid var(--border);padding:10px 20px;
+            border-radius:4px;font-weight:700;transition:var(--transition);
+        }
+        .time-filter button:hover{
+            color:var(--accent-light);border-color:var(--accent-red);
+            background:rgba(229,9,20,.2);
+        }
+        .time-filter button.active{
+            background:var(--accent-red);color:var(--text-primary);
+            border-color:var(--accent-red);
+            box-shadow:0 4px 15px rgba(229,9,20,.4);
+        }
+
+        /* Chart container */
+        .chart-wrapper{
+            position:relative;height:420px;margin:3rem 0;
+            background:var(--bg-secondary);
+            border-radius:8px;
+            padding:1.5rem;
+            box-shadow:var(--shadow-sm);
+        }
+
+        /* Media breakdown */
+        .media-breakdown{margin-top:4rem;border-top:2px solid var(--border);padding-top:2rem;}
+        .media-breakdown h3{
+            font-family:'Inter',sans-serif;font-weight:700;
+            font-size:1.4rem;color:var(--accent-red);margin-bottom:1.8rem;
+        }
+        .data-table th{
+            background:var(--bg-secondary);color:var(--accent-light);
+            text-align:left;padding:.75rem 1rem;
+        }
+        .data-table td{
+            padding:.75rem 1rem;
+        }
+        .data-table tr:hover td{
+            background:rgba(229,9,20,.08);
+        }
+
+        /* Tooltip (Chart.js default is styled) */
+        footer{
+            padding:3rem;margin-top:5rem;
+            color:var(--text-muted);font-size:.95rem;
+            border-top:1px solid var(--border);
+            text-align:center;
+        }
+
+        /* Media icons (tiny colored squares) */
+        .media-icon{
+            display:inline-block;width:12px;height:12px;
+            border-radius:3px;margin-right:8px;vertical-align:middle;
+        }
+        .media-icon.book{background:var(--media-book);}
+        .media-icon.cd{background:var(--media-cd);}
+        .media-icon.magazine{background:var(--media-magazine);}
+        .media-icon.tape{background:var(--media-tape);}
+    </style>
+</head>
+<body>
+
+         <script src="nav.js"></script>
+
+
+<main class="stats-container">
+    <h2>Classical Media Sales Performance</h2>
+    <p class="subtitle">Tracking unit sales by media type across different time periods.</p>
+
+    <div class="time-filter" id="timeFilter">
+        <button class="active" data-period="monthly">Monthly</button>
+        <button data-period="weekly">Weekly</button>
+        <button data-period="yearly">Yearly</button>
+    </div>
+
+    <div class="total-sales-container">
+        <h3>Total Units Sold (<span id="periodLabel">Monthly</span>)</h3>
+        <div id="total-sales-value">0</div>
+    </div>
+
+    <hr style="border-color:#3a5f8a;margin:3rem 0;">
+
+    <h3>Sales Volume Over Time</h3>
+    <div class="chart-wrapper">
+        <canvas id="salesChart"></canvas>
+    </div>
+
+    <p class="x-axis-title" id="xAxisTitle" style="text-align:center;margin-top:-1rem;color:var(--text-muted);font-size:.9rem;">Month</p>
+
+    <div class="media-breakdown">
+        <h3>Media Type Breakdown (<span id="breakdownPeriodLabel">Monthly</span>)</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Media Type</th>
+                    <th>Units Sold</th>
+                    <th>% of Total</th>
+                </tr>
+            </thead>
+            <tbody id="mediaTableBody"></tbody>
+        </table>
+    </div>
+</main>
+
+
+
+<script>
+/* ==================== DATA & CONFIG ==================== */
+const MEDIA_TYPES = [
+    { name: 'Books (Scores/Bios)', key: 'book', color: '#5cb85c' },
+    { name: 'CDs', key: 'cd', color: '#3282b8' },
+    { name: 'Magazines (Journals)', key: 'magazine', color: '#f0ad4e' },
+    { name: 'Tapes', key: 'tape', color: '#d9534f' }
+];
+
+const SALES_DATA = {
+    monthly: {
+        labels: ["Jul '25","Aug '25","Sep '25","Oct '25","Nov '25","Dec '25"],
+        sales: [65000,80000,40000,95000,70000,55000],
+        albums: ["Beethoven: 9th","Vivaldi: Seasons","Chopin: Nocturnes","Bach: Goldberg","Mozart: Requiem","Tchaikovsky: Nutcracker"]
+    },
+    weekly: {
+        labels: ["Wk 1","Wk 2","Wk 3","Wk 4","Wk 5","Wk 6"],
+        sales: [15000,18000,12000,25000,19000,14000],
+        albums: ["Various","Best Sellers","New Releases","Top Streams","Concert Exclusives","Clearance"]
+    },
+    yearly: {
+        labels: ["2020","2021","2022","2023","2024","2025"],
+        sales: [85000,98000,105000,110000,125000,140000],
+        albums: ["Annual Summary","Annual Summary","Annual Summary","Annual Summary","Annual Summary","Annual Summary"]
+    }
+};
+
+const MEDIA_BREAKDOWN_DATA = {
+    monthly: { book:80000, cd:200000, magazine:40000, tape:85000 },
+    weekly:  { book:15000, cd:35000, magazine:8000, tape:10000 },
+    yearly:  { book:200000, cd:600000, magazine:100000, tape:150000 }
+};
+
+let currentPeriod = 'monthly';
+let salesChart = null;
+
+/* ==================== UTILITIES ==================== */
+const formatNumber = n => n.toLocaleString('en-US');
+const formatUnits = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(0)+'K' : n;
+
+/* ==================== CHART CREATION ==================== */
+function createChart(period) {
+    const ctx = document.getElementById('salesChart').getContext('2d');
+    const data = SALES_DATA[period];
+    const maxY = Math.max(...data.sales) * 1.1;
+
+    // Destroy previous chart
+    if (salesChart) salesChart.destroy();
+
+    // Gradient fill
+    const gradient = ctx.createLinearGradient(0,0,0,420);
+    gradient.addColorStop(0, 'rgba(229,9,20,0.4)');
+    gradient.addColorStop(1, 'rgba(229,9,20,0.05)');
+
+    salesChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: data.labels,
+            datasets: [{
+                label: 'Units Sold',
+                data: data.sales,
+                fill: true,
+                backgroundColor: gradient,
+                borderColor: '#e50914',
+                borderWidth: 3,
+                pointBackgroundColor: '#ffb700',
+                pointBorderColor: '#e50914',
+                pointRadius: 6,
+                pointHoverRadius: 9,
+                tension: 0.35,
+                pointHoverBackgroundColor: '#ffb700',
+                pointHoverBorderColor: '#ffffff'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 1500, easing: 'easeOutQuart' },
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgba(0,0,0,0.9)',
+                    titleColor: '#ffffff',
+                    bodyColor: '#ffb700',
+                    borderColor: '#e50914',
+                    borderWidth: 1,
+                    cornerRadius: 6,
+                    displayColors: false,
+                    callbacks: {
+                        title: ctx => ctx[0].label,
+                        label: ctx => {
+                            const album = data.albums[ctx.dataIndex];
+                            return [`${formatNumber(ctx.parsed.y)} units`, album];
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: maxY,
+                    ticks: {
+                        callback: v => formatUnits(v),
+                        color: '#a0a0a0',
+                        font: { family: 'Inter' }
+                    },
+                    grid: { color: '#404040' }
+                },
+                x: {
+                    ticks: { color: '#a0a0a0', font: { family: 'Inter' } },
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+}
+
+/* ==================== COUNTER ANIMATION ==================== */
+function animateCounter(target, duration = 1500) {
+    const el = document.getElementById('total-sales-value');
+    let start = parseInt(el.textContent.replace(/,/g,'')) || 0;
+    const diff = target - start;
+    if (!diff) return;
+    const inc = diff / (duration/16);
+    let cur = start;
+    const timer = setInterval(() => {
+        cur += inc;
+        if ((diff>0 && cur>=target) || (diff<0 && cur<=target)) {
+            el.textContent = formatNumber(target);
+            clearInterval(timer);
+        } else {
+            el.textContent = formatNumber(Math.floor(cur));
+        }
+    }, 16);
+}
+
+/* ==================== MEDIA TABLE ==================== */
+function updateMediaTable(period) {
+    const data = MEDIA_BREAKDOWN_DATA[period];
+    const total = Object.values(data).reduce((a,b)=>a+b,0);
+    const tbody = document.getElementById('mediaTableBody');
+    tbody.innerHTML = '';
+    MEDIA_TYPES.forEach(m => {
+        const sales = data[m.key];
+        const perc = total ? ((sales/total)*100).toFixed(1) : 0;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><span class="media-icon ${m.key}"></span>${m.name}</td>
+            <td>${formatNumber(sales)}</td>
+            <td>${perc}%</td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+/* ==================== PERIOD SWITCH ==================== */
+function switchPeriod(newPeriod) {
+    if (newPeriod === currentPeriod) return;
+    currentPeriod = newPeriod;
+
+    // Buttons
+    document.querySelectorAll('.time-filter button').forEach(b=>{
+        b.classList.toggle('active', b.dataset.period===newPeriod);
+    });
+
+    // Labels
+    const cap = newPeriod.charAt(0).toUpperCase() + newPeriod.slice(1);
+    document.getElementById('periodLabel').textContent = cap;
+    document.getElementById('breakdownPeriodLabel').textContent = cap;
+    document.getElementById('xAxisTitle').textContent = cap.replace('ly','s');
+
+    // Totals
+    const total = Object.values(MEDIA_BREAKDOWN_DATA[newPeriod]).reduce((a,b)=>a+b,0);
+    animateCounter(total);
+
+    // Chart
+    createChart(newPeriod);
+
+    // Table
+    updateMediaTable(newPeriod);
+}
+
+/* ==================== INIT ==================== */
+document.addEventListener('DOMContentLoaded', () => {
+    // Time filter clicks
+    document.getElementById('timeFilter').addEventListener('click', e=>{
+        if (e.target.tagName==='BUTTON') switchPeriod(e.target.dataset.period);
+    });
+
+    // Initial load
+    switchPeriod('monthly');
+});
+</script>
+</body>
+</html>

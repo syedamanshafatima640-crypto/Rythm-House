@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Rythm House</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="index.html">
+    <!-- bootstrap css link -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- headings font link -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- icons link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- animation -->
+<linkrel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a1a, #3a3a3a);
+            color: white;
+            overflow-x: hidden;
+
+        }
+
+        /* banner */
+        .banner-section {
+            height: 500px;
+            position: relative;
+            width: 100%;
+        }
+
+        .banner-section img {
+            width: 100%;
+            display: block;
+            height: 400px;
+        }
+
+        .banner-title {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 100%;
+        }
+
+        .banner-title h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            color: #fff;
+            text-shadow: 2px 2px 8px black;
+            letter-spacing: 2px;
+        }
+
+        /* about & story */
+        .about-heading {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 50px;
+            color: #d41717;
+            text-shadow: 2px 2px 8px black;
+            font-size: 60px;
+            text-align: center;
+            letter-spacing: 4px;
+            font-family: 'Bebas Neue', sans-serif;
+        }
+
+        .story-heading {
+            padding: 50px;
+            color: #d41717;
+            text-shadow: 2px 2px 8px black;
+            font-size: 50px;
+            text-align: center;
+            letter-spacing: 2px;
+            font-family: 'Bebas Neue', sans-serif;
+
+        }
+
+        .about-section,
+        .story-section p {
+            font-size: 20px;
+            text-align: center;
+            font-family: "Rajdhani", sans-serif;
+
+        }
+
+        /* OFFER SECTION */
+        .offer-section {
+            position: relative;
+            width: 100%;
+            min-height: 80vh;
+            background: url("https://t4.ftcdn.net/jpg/03/55/58/85/360_F_355588589_4MMBMTbudDotGpd3f2dwbWdJLDjsjsFd.jpg") center center / cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .offer-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.8);
+            z-index: 0;
+        }
+
+        .offer-section * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .offer-heading {
+            padding: 50px;
+            color: #fff;
+            text-shadow: 2px 2px 8px black;
+            font-size: 60px;
+            text-align: center;
+            letter-spacing: 2px;
+            font-family: 'Bebas Neue', sans-serif;
+
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+            margin-top: 20px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(4px);
+            height: auto;
+        }
+
+        .card h1 {
+            font-size: 36px;
+            color: #ff1e1e;
+            text-shadow: 2px 2px 8px #000;
+            font-weight: 400;
+            font-family: 'Bebas Neue', sans-serif;
+
+        }
+
+        .card p {
+            font-size: 18px;
+            padding-top: 15px;
+
+        }
+
+        /* ending */
+
+        .stay-tuned {
+            padding-top: 60px;
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 100%;
+        }
+
+        .stay-tuned h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            color: #fff;
+            text-shadow: 2px 2px 8px black;
+            letter-spacing: 2px;
+        }
+
+        .social-icons-about {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .social-icons-about .icon {
+            display: inline-block;
+            margin: 0 15px;
+            font-size: 28px;
+            color: #ffffffcc;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icons-about .icon:hover {
+            color: #ff1e1e;
+            text-shadow: 0 0 8px #ff1e1e, 0 0 20px #ff1e1e, 0 0 30px #ff1e1e;
+            transform: scale(1.2);
+        }
+
+        .icon.facebook:hover {
+            color: #1877f2;
+            text-shadow: 0 0 8px #1877f2, 0 0 20px #1877f2, 0 0 40px #1877f2;
+        }
+
+        .icon.instagram:hover {
+            color: #e1306c;
+            text-shadow: 0 0 8px #e1306c, 0 0 20px #e1306c, 0 0 40px #e1306c;
+        }
+
+        .icon.twitter:hover {
+            color: #1da1f2;
+            text-shadow: 0 0 8px #1da1f2, 0 0 20px #1da1f2, 0 0 40px #1da1f2;
+        }
+
+        .icon.youtube:hover {
+            color: #ff0000;
+            text-shadow: 0 0 8px #ff0000, 0 0 20px #ff0000, 0 0 40px #ff0000;
+        }
+        
+
+        @media (max-width: 768px){
+             .stay-tuned h1{
+                font-size: 26px;
+            }
+            .banner-title h1{
+                font-size: 35px;
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+            .social-icons-about{
+                margin-left: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <script src="nav.js"></script>
+    <!------- banner -------->
+    <div class="container-fluid banner-section">
+        <img src="images/about-banner.png" alt="about-banner-image" class="img-fluid" style="margin-top: 97px;">
+        <div class="banner-title" >
+            <h1> Where the beat never stops, Welcome to Rhythm House</h1>
+        </div>
+    </div>
+
+    <!------ About Section -------->
+    <h1 class="about-heading"  data-aos="zoom-in">About Us</h1>
+    <div class="container about-section">
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-12 my-5" data-aos="fade-right">
+                <p>Welcome to Rhythm House — the city’s ultimate destination for music lovers.
+                    From the hum of old-school rock to the pulse of today’s pop, we bring every generation together
+                    under one rhythm.</p>
+                <p>Born in the heart of the city, Rhythm House began as a cozy corner store for true music fans.
+                    Over time, it grew into a vibrant hub for melodies, memories, and moments. Whether you’re a kid
+                    learning your first rhyme, a teen chasing chart-toppers, or a classic rock devotee hunting for
+                    that rare ‘70s vinyl — you’ll find your sound here.</p>
+                <p>From CDs, DVD< & tapes to wonderful albums and magzines of your favorite star! you can find
+                        everything for yourself!</p>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12 my-5" data-aos="fade-left">
+                <img img src="https://britasia.tv/wp-content/uploads/2019/02/bollywood-collage-220151208193011.jpg"
+                    class="img-fluid"  style="border-radius: 10px;" height="780px" width="500px" alt="">
+            </div>
+        </div>
+    </div>
+
+
+    <!------story-section --------->
+    <div class="container-fluid story-section" style="background-color: #000;">
+        <h1 class="story-heading" data-aos="zoom-in">Our Story — Where we started</h1>
+
+        <div class="row">
+            <div class="col-lg-5 col-md-6 col-sm-12 my-5" data-aos="fade-right">
+                <img src="https://cityonpurpose.com/wp-content/uploads/2022/05/Concerts_Events-scaled.jpg"
+                    class="img-fluid" height="800px" width="100%" alt="">
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12" data-aos="fade-left" style="margin-top: 140px;">
+                <p>What started with a shelf of tapes and CDs has become a living, breathing music experience.
+                    We’ve spent years collecting everything that moves the soul, from devotional bhajans and regional
+                    gems to international hits and movie soundtracks. Besides music, one can find a number of music
+                    related magazines on sale. While some magazines are Indian, most of them are Air Mailed from the US
+                </p>
+                <p>At Rhythm House, music isn’t just something you listen to — it’s something you feel</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- what we offer -->
+    <div class="container-fluid offer-section">
+        <h1 class="offer-heading" data-aos="zoom-in">What We Offer?</h1>
+        <div class="row my-5 mx-5" data-aos="zoom-in"
+     data-aos-duration="3000">
+            <!-- card 1 -->
+            <div class="col-lg-4 col-md-6 col-sm-12 ">
+                <div class="card">
+                    <h1>For the Young Beatmakers</h1>
+                    <p>Latest pop albums, CDs, DVDs, Tapes, Rockstars latest music collection, international hits, and
+                        remix compilations that keep you dancing.</p>
+                </div>
+            </div>
+            <!-- card 2 -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="card">
+                    <h1>For the Little Rockstars</h1>
+                    <p>Fun poem tapes, educational tracks, and catchy tunes that make learning joyful. CDs, Tapes, DVDs
+                        and magzines of joyful poems ever heard! </p>
+                </div>
+            </div>
+            <!-- card 3 -->
+            <div class="col-lg-4 col-md-6 col-sm-12 ">
+                <div class="card">
+                    <h1>For the Classics Lovers</h1>
+                    <p>Rare vintage collections,70s & 90s music vibes, even in CDs, DVDs & tapes, golden-era rock that
+                        never goes out of style. Keeps you connected to old vibes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-----about-ending ------>
+    <div class="container-fluid position-relative">
+        <div class="col-lg-12 col-md-12 col-sm-12">
+            <img src="https://static.vecteezy.com/system/resources/previews/011/993/161/non_2x/podium-stage-with-red-curtain-and-yellow-spotlight-vector.jpg"
+                height="500px" width="100%" alt="">
+        </div>
+        <div class="stay-tuned" >
+            <h1>Follow us on social media for updates, giveaways, and upcoming live shows.</h1>
+          
+             <div class="social-icons-about" >
+                <a href="#" class="icon facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="icon instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="icon twitter"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" class="icon youtube"><i class="fab fa-youtube"></i></a>
+            </div>
+        
+        </div>
+</div>
+
+<script>
+  AOS.init();
+</script>
+
+</body>
+
+</html>
